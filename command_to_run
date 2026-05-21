@@ -1,0 +1,26 @@
+# Commands to run the Water & Electricity Tracking System
+
+1.  **Database Setup:**
+    Ensure your MySQL server is running and create a database named:
+    `water_electricity_tracker`
+
+2.  **Environment Setup:**
+    (Already configured in .env, but ensure these match your MySQL credentials)
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=water_electricity_tracker
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+3.  **Run Migrations:**
+    Create the database tables:
+    `php artisan migrate:fresh`
+
+4.  **Launch the Application:**
+    Start the development server:
+    `php artisan serve`
+
+5.  **Access the Application:**
+    Open your browser to:
+    `http://127.0.0.1:8000`
