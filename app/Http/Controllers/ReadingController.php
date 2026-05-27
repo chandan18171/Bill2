@@ -204,19 +204,48 @@ class ReadingController extends Controller // Define the ReadingController class
         $limit = ($type == 'water') ? $settings->limit_water : $settings->limit_electricity;
 
         // 4. If usage is greater than limit, create alert and send email
-        if ($currentMonthUsage > $limit) {
+        // if ($currentMonthUsage > $limit) {
             
-            // A. Save the alert in the database
-            Alert::create([
-                'user_id' => $userId,
-                'type' => $type,
-                'message' => "Warning: Your {$type} consumption ({$currentMonthUsage}) has exceeded your limit of {$limit}.",
-                'is_read' => false,
-            ]);
+        //     // A. Save the alert in the database
+        //     Alert::create([
+        //         'user_id' => $userId,
+        //         'type' => $type,
+        //         'message' => "Warning: Your {$type} consumption ({$currentMonthUsage}) has exceeded your limit of {$limit}.",
+        //         'is_read' => false,
+        //     ]);
 
-            // B. Send the email notification
-            $user = Auth::user(); // Get user object
-            Mail::to($user->email)->send(new ThresholdAlert($user, $type, $currentMonthUsage, $limit)); // Send mailable
+        //     // B. Send the email notification
+        //     $user = Auth::user(); // Get user object
+        //     Mail::to($user->email)->send(new ThresholdAlert($user, $type, $currentMonthUsage, $limit)); // Send mailable
+        // }
+        if ($currentMonthUsage > $limit) {
+
+    // Check if alert already sent this month for same type
+    $alreadyAlerted = Alert::where('user_id', $userId)
+        ->where('type', $type)
+        ->whereMonth('created_at', now()->month)
+        ->whereYear('created_at', now()->year)
+        ->exists();
+
+    // Only create alert and send email if NOT already alerted this month
+    if (!$alreadyAlerted) {
+
+        // A. Save alert in database
+        Alert::create([
+            'user_id' => $userId,
+            'type'    => $type,
+            'message' => "Warning: Your {$type} consumption ({$currentMonthUsage}) has exceeded your limit of {$limit}.",
+            'is_read' => false,
+        ]);
+
+        // B. Send email (wrapped in try/catch so fake emails don't crash app)
+        try {
+            $user = Auth::user();
+            Mail::to($user->email)->send(new ThresholdAlert($user, $type, $currentMonthUsage, $limit));
+        } catch (\Exception $e) {
+            // Email failed silently — alert is already saved in DB
         }
+    }
+}
     }
 }

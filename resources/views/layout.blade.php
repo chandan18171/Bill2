@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Utility Tracker - Personal Monitor</title>
+    <title>TRACKLIFE - Personal Utility Monitor</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,7 +129,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                 <div class="text-gray-400 dark:text-gray-500 text-[10px] font-bold tracking-[0.2em] uppercase">
-                    Utility Orchestration System &copy; {{ date('Y') }}
+                    TRACKLIFE &copy; {{ date('Y') }}
                 </div>
                 <div class="flex space-x-6">
                     <span class="text-[10px] font-black text-accent uppercase bg-accent/5 px-3 py-1 rounded-full">v3.0.0-PRO</span>

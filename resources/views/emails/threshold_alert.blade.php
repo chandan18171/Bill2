@@ -18,6 +18,6 @@
     <p>Please check your usage to avoid high costs.</p> <!-- Advice to user -->
     
     <p>Thank you,</p> <!-- Closing -->
-    <p>Water & Electricity Tracker Team</p> <!-- Signature -->
+    <p>TRACKLIFE Team</p> <!-- Signature -->
 </body>
 </html>

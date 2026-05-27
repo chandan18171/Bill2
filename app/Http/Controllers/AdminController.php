@@ -9,6 +9,7 @@ use App\Models\Reading; // Import the Reading model
 use App\Models\Alert; // Import the Alert model
 use App\Models\Setting; // Import the Setting model
 use Illuminate\Support\Facades\DB; // Import DB for complex queries
+use Carbon\Carbon; // Import Carbon for date and time calculations
 
 class AdminController extends Controller
 {
@@ -17,36 +18,62 @@ class AdminController extends Controller
      */
     public function dashboard()
     {
-        // Count total registered users with role 'user'
+        // Initialize an array to hold the month labels (like 'Dec 2025')
+        $months = [];
+        // Initialize an array to hold total water consumption per month
+        $waterData = [];
+        // Initialize an array to hold total electricity consumption per month
+        $electricityData = [];
+
+        // Loop from 5 down to 0 to dynamically build data for the last 6 months
+        for ($i = 5; $i >= 0; $i--) {
+            // Get a Carbon instance representing the date shifted back by $i months
+            $month = Carbon::now()->subMonths($i);
+            
+            // Add formatted month and year label to the months array
+            $months[] = $month->format('M Y');
+            
+            // Query total water consumption for this specific month from database
+            $waterData[] = Reading::where('type', 'water')
+                // Filter the query to only match the calculated year
+                ->whereYear('date', $month->year)
+                // Filter the query to only match the calculated month
+                ->whereMonth('date', $month->month)
+                // Calculate the sum of the consumption column for these readings
+                ->sum('consumption');
+            
+            // Query total electricity consumption for this specific month from database
+            $electricityData[] = Reading::where('type', 'electricity')
+                // Filter the query to only match the calculated year
+                ->whereYear('date', $month->year)
+                // Filter the query to only match the calculated month
+                ->whereMonth('date', $month->month)
+                // Calculate the sum of the consumption column for these readings
+                ->sum('consumption');
+        }
+
+        // Count all registered users whose role equals 'user'
         $totalUsers = User::where('role', 'user')->count();
-
-        // Count all readings entered in the system
+        // Count the total number of utility readings recorded in the database
         $totalReadings = Reading::count();
-
-        // Count all alerts that have not been read yet
+        // Count the total number of alerts where is_read status is false
         $unreadAlerts = Alert::where('is_read', false)->count();
 
-        // Get total water consumption for the last 6 months
-        $waterData = Reading::where('type', 'water')
-            ->select(DB::raw('SUM(consumption) as total'), DB::raw("DATE_FORMAT(date, '%M') as month"))
-            ->groupBy('month')
-            ->orderBy('date', 'desc')
-            ->limit(6)
-            ->get();
-
-        // Get total electricity consumption for the last 6 months
-        $electricityData = Reading::where('type', 'electricity')
-            ->select(DB::raw('SUM(consumption) as total'), DB::raw("DATE_FORMAT(date, '%M') as month"))
-            ->groupBy('month')
-            ->orderBy('date', 'desc')
-            ->limit(6)
-            ->get();
-
-        // Get current settings for threshold data
-        $settings = Setting::first();
-
-        // Return the dashboard view with all gathered data
-        return view('admin.dashboard', compact('totalUsers', 'totalReadings', 'unreadAlerts', 'waterData', 'electricityData', 'settings'));
+        // Return the admin dashboard blade view with the fetched statistics
+        return view('admin.dashboard', compact(
+            // Pass the count of users to the blade template
+            'totalUsers',
+            // Pass the count of readings to the blade template
+            'totalReadings', 
+            // Pass the count of unread alerts to the blade template
+            'unreadAlerts',
+            // Pass the month labels array to the blade template
+            'months',
+            // Pass the water consumption array to the blade template
+            'waterData',
+            // Pass the electricity consumption array to the blade template
+            'electricityData'
+        ));
     }
 
     /**

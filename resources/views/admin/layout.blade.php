@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Intel - Water & Electricity Monitor</title>
+    <title>TRACKLIFE Admin - Water & Electricity Monitor</title>
     
     <!-- Google Fonts: Inter & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,8 +74,8 @@
                         </svg>
                     </div>
                     <div>
-                        <span class="block text-xl font-display font-black tracking-tighter uppercase leading-none">ADMIN<span class="text-accent underline decoration-4 underline-offset-2">INTEL</span></span>
-                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400">Utility Management</span>
+                        <span class="block text-xl font-display font-black tracking-tighter uppercase leading-none text-white">TRACK<span class="text-accent underline decoration-4 underline-offset-2">LIFE</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-gray-400">Admin Dashboard</span>
                     </div>
                 </div>
 
@@ -126,7 +126,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                 <div class="text-gray-400 text-xs font-medium tracking-widest uppercase">
-                    &copy; {{ date('Y') }} Admin Intel Architecture • Protected Ecosystem
+                    &copy; {{ date('Y') }} TRACKLIFE Admin Architecture • Protected Ecosystem
                 </div>
                 <div class="flex space-x-6">
                     <span class="text-[10px] font-black text-accent uppercase bg-accent/5 px-3 py-1 rounded-full">v2.5.0-ultra</span>

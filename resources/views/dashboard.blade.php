@@ -62,10 +62,7 @@
                     <h2 class="text-3xl font-display font-black text-premium-900 dark:text-white tracking-tight">Timeline</h2>
                     <p class="text-gray-400 text-sm font-medium mt-1">Consumption history over 6 sequences</p>
                 </div>
-                <div class="flex bg-gray-50 dark:bg-white/5 p-1 rounded-2xl">
-                    <button class="px-4 py-2 bg-white dark:bg-premium-800 shadow-sm rounded-xl text-xs font-black text-premium-900 dark:text-white uppercase tracking-widest">Active</button>
-                    <button class="px-4 py-2 text-xs font-black text-gray-400 uppercase tracking-widest">Archived</button>
-                </div>
+
             </div>
             <div class="w-full h-[450px]">
                 <canvas id="consumptionChart"></canvas>
